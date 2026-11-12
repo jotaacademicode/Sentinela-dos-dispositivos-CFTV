@@ -1,0 +1,12 @@
+# Ignorar variáveis de ambiente e segredos
+.env
+.env.local
+
+# Cache de status local e Python
+status_cache.json
+__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/

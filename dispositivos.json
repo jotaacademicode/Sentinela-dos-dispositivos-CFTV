@@ -1,0 +1,30 @@
+[
+  {
+    "nome": "DVR Intelbras - Salão e Estacionamento ",
+    "local": "0184 - CACB",
+    "host": "192.168.3.106",
+    "porta": 37777,
+    "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Loja",
+    "local": "0184 - CACB",
+    "host": "192.168.3.134",
+    "porta": 37777,
+    "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Moinho",
+    "local": "0184 - CACB",
+    "host": "192.168.3.112",
+    "porta": 37777,
+    "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Balança",
+    "local": "0184 - CACB",
+    "host": "192.168.3.109",
+    "porta": 37777,
+    "tipo": "DVR"
+  }
+]
