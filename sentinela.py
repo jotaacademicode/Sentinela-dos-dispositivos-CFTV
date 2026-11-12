@@ -10,7 +10,7 @@ from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 from dotenv import load_dotenv
 
-# Suporte a UTF-8 no Windows para impressão de emojis e acentos no terminal
+# Suporte a UTF-8 no Windows para impressão correta de emojis e acentos
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -22,17 +22,44 @@ ARQUIVO_ENV = os.path.join(BASE_DIR, ".env")
 
 load_dotenv(ARQUIVO_ENV)
 
+# Configurações do Telegram
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+
+# Configurações opcionais do WhatsApp
 WHATSAPP_API_URL = os.getenv("WHATSAPP_API_URL")
 WHATSAPP_DESTINATARIO = os.getenv("WHATSAPP_DESTINATARIO")
 WHATSAPP_API_KEY = os.getenv("WHATSAPP_API_KEY", "")
 
 
-def enviar_alerta_whatsapp(mensagem: str):
+def enviar_alerta_telegram(mensagem: str) -> bool:
+    """Envia alerta formatado para o Telegram via Bot API oficial e gratuita."""
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        return False
+
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": mensagem,
+        "parse_mode": "Markdown"
+    }
+
+    try:
+        res = requests.post(url, json=payload, timeout=10)
+        if res.status_code == 200:
+            print(f"[{datetime.now().strftime('%H:%M:%S')}] Notificação enviada ao Telegram com sucesso!")
+            return True
+        else:
+            print(f"Falha ao enviar Telegram: Status {res.status_code} - {res.text}")
+    except Exception as e:
+        print(f"Erro ao conectar com API Telegram: {e}")
+    return False
+
+
+def enviar_alerta_whatsapp(mensagem: str) -> bool:
     """Envia alerta formatado para o WhatsApp via Evolution API / Z-API."""
     if not WHATSAPP_API_URL or not WHATSAPP_DESTINATARIO:
-        print("\n[Aviso WhatsApp] Configurações ausentes no .env. Alerta apenas no console:")
-        print(mensagem + "\n")
-        return
+        return False
 
     payload = {
         "number": WHATSAPP_DESTINATARIO,
@@ -47,16 +74,29 @@ def enviar_alerta_whatsapp(mensagem: str):
         res = requests.post(WHATSAPP_API_URL, json=payload, headers=headers, timeout=10)
         if res.status_code in [200, 201]:
             print(f"[{datetime.now().strftime('%H:%M:%S')}] Notificação enviada ao WhatsApp com sucesso!")
+            return True
         else:
             print(f"Falha ao enviar WhatsApp: Status {res.status_code} - {res.text}")
     except Exception as e:
         print(f"Erro ao conectar com API WhatsApp: {e}")
+    return False
+
+
+def disparar_notificacao(mensagem: str):
+    """Encaminha o alerta para Telegram, WhatsApp ou console."""
+    enviado_telegram = enviar_alerta_telegram(mensagem)
+    enviado_whatsapp = enviar_alerta_whatsapp(mensagem)
+
+    # Se nenhum canal de mensageria estiver configurado, exibe no terminal
+    if not enviado_telegram and not enviado_whatsapp:
+        print("\n[Aviso] Nenhum canal (Telegram/WhatsApp) configurado no .env. Alerta no console:")
+        print(mensagem + "\n")
 
 
 def testar_conexao(host: str, porta: int = None, timeout: float = 2.5) -> bool:
     """
     Testa se o dispositivo está acessível.
-    Tenta primeiro via Socket TCP (porta do serviço). Se não houver porta, tenta Ping ICMP.
+    Tenta via Socket TCP (porta do serviço). Se não houver porta, tenta Ping ICMP.
     """
     if porta:
         try:
@@ -118,7 +158,7 @@ def verificar_dispositivos():
 
     print(f"\n--- Iniciando ronda do Sentinela [{hora_str}] ({len(dispositivos)} dispositivos) ---")
 
-    # Checagem em paralelo usando Threads (rápido mesmo para dezenas de câmeras)
+    # Checagem em paralelo usando Threads
     with ThreadPoolExecutor(max_workers=10) as executor:
         resultados = list(executor.map(verificar_dispositivo_individual, dispositivos))
 
@@ -148,7 +188,7 @@ def verificar_dispositivos():
                     f"🕒 *Horário do Retorno:* {hora_str}\n\n"
                     f"O dispositivo voltou a responder normalmente."
                 )
-                enviar_alerta_whatsapp(msg_recuperado)
+                disparar_notificacao(msg_recuperado)
 
             cache[identificador] = {
                 "status": "ONLINE",
@@ -173,7 +213,7 @@ def verificar_dispositivos():
                     f"🕒 *Identificado às:* {hora_str}\n\n"
                     f"❗ *Ação sugerida:* Verificar link de internet da filial, switch PoE ou alimentação do aparelho."
                 )
-                enviar_alerta_whatsapp(msg_queda)
+                disparar_notificacao(msg_queda)
                 alerta_ja_enviado = True
 
             cache[identificador] = {

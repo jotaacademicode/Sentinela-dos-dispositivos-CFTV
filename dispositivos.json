@@ -26,5 +26,47 @@
     "host": "192.168.3.109",
     "porta": 37777,
     "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Adubo",
+    "local": "0184 - CACB",
+    "host": "192.168.3.110",
+    "porta": 37777,
+    "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Camara Fria",
+    "local": "0184 - CACB",
+    "host": "192.168.3.116",
+    "porta": 37777,
+    "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Defensivo",
+    "local": "0184 - CACB",
+    "host": "192.168.3.118",
+    "porta": 37777,
+    "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Moega Defensivo",
+    "local": "0184 - CACB",
+    "host": "192.168.3.186",
+    "porta": 37777,
+    "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Quadra",
+    "local": "0184 - CACB",
+    "host": "192.168.3.140",
+    "porta": 37777,
+    "tipo": "DVR"
+  },
+  {
+    "nome": "DVR Intelbras - Monitoramento",
+    "local": "0184 - CACB",
+    "host": "192.168.3.105",
+    "porta": 37777,
+    "tipo": "DVR"
   }
 ]

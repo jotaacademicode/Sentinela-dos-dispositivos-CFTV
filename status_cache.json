@@ -1,1 +1,62 @@
-{}
+{
+  "0184 - CACB - DVR Intelbras - Salão e Estacionamento ": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Loja": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Moinho": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Balança": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Adubo": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Camara Fria": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Defensivo": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Moega Defensivo": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Quadra": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  },
+  "0184 - CACB - DVR Intelbras - Monitoramento": {
+    "status": "ONLINE",
+    "falhas_consecutivas": 0,
+    "alerta_enviado": false,
+    "ultimo_sucesso": "13:58:44"
+  }
+}
