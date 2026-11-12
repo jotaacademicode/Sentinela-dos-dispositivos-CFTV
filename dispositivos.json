@@ -68,5 +68,12 @@
     "host": "192.168.3.105",
     "porta": 37777,
     "tipo": "DVR"
+  },
+  {
+    "nome": "PC do Monitoramento",
+    "local": "0184 - CACB",
+    "host": "192.168.3.102",
+    "porta": 37777,
+    "tipo": "PC"
   }
 ]
